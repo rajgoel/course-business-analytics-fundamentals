@@ -128,7 +128,8 @@ $$\sum_{i \in I} s_i x_{i,b} \leq y_b C \quad \textrm{ for all } b \in B$$<!-- .
 
 ### Binaries
 
-$$x_{i,j} \in \lbrace 0,1 \rbrace \quad \textrm{ for all } i \in I, b \in B$$
+$$x_{i,b} \in \lbrace 0,1 \rbrace \quad \textrm{ for all } i \in I, b \in B$$
+$$y_b \in \lbrace 0,1 \rbrace \quad \textrm{ for all } b \in B$$
 
 
 ---
@@ -142,6 +143,7 @@ subject to
 $$\sum_{b \in B} x_{i,b} = 1 \quad \textrm{ for all } i \in I$$
 $$\sum_{i \in I} s_i x_{i,b} \leq y_b C \quad \textrm{ for all } b \in B$$
 $$x_{i,b} \in \lbrace 0,1 \rbrace  \quad \textrm{ for all } i \in I, b \in B$$
+$$y_b \in \lbrace 0,1 \rbrace  \quad \textrm{ for all } b \in B$$
 
 > [!NOTE]
 > $y_b$ does not need an explicit upper bound. In an optimal solution $y_b$ will not be unnecessarily large.
