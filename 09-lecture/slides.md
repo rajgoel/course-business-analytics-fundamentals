@@ -338,11 +338,11 @@ We can formulate a standard minimum cost network flow problem by
   {"id": "C", "x": 6, "y": 0, "label": "C"},
   {"id": "D", "x": 3, "y": 2.5, "label": "D", "class": "accent"},
   {"id": "E", "x": 3, "y": 1, "label": "E", "class": "accent"},
-  {"id": "1_supply", "x": 1.5, "y": 3.45, "shape": "rect", "w": 1, "h": 1, "label": "$100$", "class": "text"},
-  {"id": "2_supply", "x": 4.5, "y": 3.45, "shape": "rect", "w": 1, "h": 1, "label": "$100$", "class": "text"},
-  {"id": "A_supply", "x": 0, "y": -0.5, "shape": "rect", "w": 1, "h": 1, "label": "$-70$", "class": "text"},
-  {"id": "B_supply", "x": 3, "y": -0.5, "shape": "rect", "w": 1, "h": 1, "label": "$-120$", "class": "text"},
-  {"id": "C_supply", "x": 6, "y": -0.5, "shape": "rect", "w": 1, "h": 1, "label": "$-10$", "class": "text"}
+  {"id": "1_supply", "x": 1.5, "y": 3.45, "shape": "rect", "w": 1, "h": 1, "label": "$80$", "class": "text"},
+  {"id": "2_supply", "x": 4.5, "y": 3.45, "shape": "rect", "w": 1, "h": 1, "label": "$130$", "class": "text"},
+  {"id": "A_supply", "x": 0, "y": -0.5, "shape": "rect", "w": 1, "h": 1, "label": "$-60$", "class": "text"},
+  {"id": "B_supply", "x": 3, "y": -0.5, "shape": "rect", "w": 1, "h": 1, "label": "$-80$", "class": "text"},
+  {"id": "C_supply", "x": 6, "y": -0.5, "shape": "rect", "w": 1, "h": 1, "label": "$-70$", "class": "text"}
 ],
 "arcs": [
   {"from": "1", "to": "A"},
@@ -353,7 +353,7 @@ We can formulate a standard minimum cost network flow problem by
   {"from": "2", "to": "C"},
   {"from": "1", "to": "D"},
   {"from": "2", "to": "D"},
-  {"from": "D", "to": "E", "class": "accent", "label": "$[0,q_{D,E}]$"},
+  {"from": "D", "to": "E", "class": "accent", "label": "$[0,q_D]$"},
   {"from": "E", "to": "A"},
   {"from": "E", "to": "B"},
   {"from": "E", "to": "C"}
@@ -362,7 +362,7 @@ We can formulate a standard minimum cost network flow problem by
 -->
 </div>
 
-Now the capacity constraint is on the arc and not on the node.
+Node E is the duplicate $D'$ of node D, so the capacity constraint is now on the arc $(D,E)$ and not on the node.
 
 ===
 
