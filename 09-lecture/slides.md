@@ -887,6 +887,186 @@ Suppose we can use a direct transport mode that can be used to ship an unlimited
 
 ===
 
+## Circulation models
+
+---
+
+### Definition: Circulation
+
+A minimum cost network flow problem in which **every node has a supply/demand of zero**, i.e., $b_i = 0$ for all $i \in N$, is called a **circulation**.
+
+The flow conservation constraints then simplify to
+
+$$\sum_{j \in N : (j,i)\in A} x_{j,i} = \sum_{j \in N : (i,j)\in A} x_{i,j} \textrm{ for all } i\in N$$
+
+> [!NOTE]
+> Whatever flows into a node must flow out again. Flow cannot start or end anywhere, it can only **travel around cycles**.
+
+---
+
+### Example: Flow around a cycle
+
+<div class="netflow">
+<!--
+{
+"unit": 130,
+"radius": 30,
+"nodes": [
+  {"id": "1", "x": 0, "y": 2, "label": "1"},
+  {"id": "2", "x": 3, "y": 2, "label": "2"},
+  {"id": "3", "x": 3, "y": 0, "label": "3"},
+  {"id": "4", "x": 0, "y": 0, "label": "4"},
+  {"id": "1_supply", "x": -0.5, "y": 2, "shape": "rect", "w": 1, "h": 1, "label": "$0$", "class": "text"},
+  {"id": "2_supply", "x": 3.5, "y": 2, "shape": "rect", "w": 1, "h": 1, "label": "$0$", "class": "text"},
+  {"id": "3_supply", "x": 3.5, "y": 0, "shape": "rect", "w": 1, "h": 1, "label": "$0$", "class": "text"},
+  {"id": "4_supply", "x": -0.5, "y": 0, "shape": "rect", "w": 1, "h": 1, "label": "$0$", "class": "text"}
+],
+"arcs": [
+  {"from": "1", "to": "2", "label": "$x_{1,2} = 5$", "class": "accent", "fragment": 1},
+  {"from": "2", "to": "3", "label": "$x_{2,3} = 5$", "class": "accent", "fragment": 2},
+  {"from": "3", "to": "4", "label": "$x_{3,4} = 5$", "class": "accent", "fragment": 3},
+  {"from": "4", "to": "1", "label": "$x_{4,1} = 5$", "class": "accent", "fragment": 4},
+  {"from": "1", "to": "3", "label": "$x_{1,3} = 0$", "swap": true}
+]
+}
+-->
+</div>
+
+Sending the same amount around a cycle satisfies flow conservation at every node. <!-- .element class="fragment" data-fragment-index="5" -->
+
+---
+
+### Why would anything flow?
+
+If all lower bounds are zero, $x_{i,j} = 0$ for all $(i,j)\in A$ is a feasible solution of a circulation.
+
+<div class="fragment">
+
+Non-zero flow may be required or beneficial if
+
+- **positive lower bounds** $l_{i,j} > 0$ require flow along an arc, e.g., a task that must be performed, or
+- **negative-cost cycles** with available capacity can reduce the total cost, e.g., revenue earned along some arcs of the cycle.
+
+Feasible additional flow around a zero-cost cycle does not change the objective value.
+
+</div>
+
+> [!TIP]
+> Circulations naturally model **resources that are reused**, e.g., vehicles, aircraft, ships, or workers that keep moving through the network and never leave it.
+<!-- .element: class="fragment" -->
+
+===
+
+### Example: Maximum flow as a circulation
+
+What is the maximum flow from node 1 to node 6?
+
+<div class="netflow">
+<!--
+{
+"unit": 100,
+"radius": 30,
+"labelOffset": 1,
+"nodes": [
+  {"id": "1", "x": 0, "y": 1.5, "label": "1"},
+  {"id": "2", "x": 2, "y": 3, "label": "2"},
+  {"id": "3", "x": 2, "y": 0, "label": "3"},
+  {"id": "4", "x": 4, "y": 3, "label": "4"},
+  {"id": "5", "x": 4, "y": 0, "label": "5"},
+  {"id": "6", "x": 6, "y": 1.5, "label": "6"}
+],
+"arcs": [
+  {"from": "1", "to": "2", "label": "$0,[0,4]$"},
+  {"from": "1", "to": "3", "label": "$0,[0,3]$", "swap": true},
+  {"from": "2", "to": "3", "label": "$0,[0,3]$", "bend": -15, "swap": true},
+  {"from": "3", "to": "2", "label": "$0,[0,2]$", "bend": -15, "swap": true},
+  {"from": "2", "to": "4", "label": "$0,[0,2]$"},
+  {"from": "2", "to": "5", "label": "$0,[0,1]$", "pos": 0.25},
+  {"from": "3", "to": "5", "label": "$0,[0,3]$", "swap": true},
+  {"from": "4", "to": "5", "label": "$0,[0,1]$", "bend": -15, "swap": true},
+  {"from": "5", "to": "4", "label": "$0,[0,2]$", "bend": -15, "swap": true},
+  {"from": "4", "to": "6", "label": "$0,[0,3]$"},
+  {"from": "5", "to": "6", "label": "$0,[0,7]$", "swap": true},
+  {"from": "6", "to": "1", "label": "$-1,[0,\\infty]$", "bend": 80, "looseness": 1.5, "class": "accent", "fragment": 1}
+]
+}
+-->
+</div>
+
+<small>
+All nodes have 0 supply/demand. Numbers next to the arcs indicate costs, lower bound, and upper bound.
+</small>
+
+---
+
+### Return arc
+
+- All original arcs get a cost of $0$.
+- A **return arc** $(t,s)$ from the destination back to the origin gets a cost of $-1$ and bounds $[0,\infty]$.
+- Every unit that reaches $t$ is sent back to $s$ and earns a "reward" of $1$.
+
+<div class="fragment">
+
+Minimising the total costs of the circulation
+
+$$\textrm{minimise } -x_{t,s}$$
+
+is the same as maximising the flow from $s$ to $t$. In the example, the optimal solution sends $x_{6,1} = 6$ units back, i.e., the maximum flow is $6$.
+
+</div>
+
+===
+
+### Example: Repeating schedules
+
+<div class="netflow" style="--nf-arc-font: 0.55em;">
+<!--
+{
+"unit": 110,
+"radius": 20,
+"nodes": [
+  {"id": "space", "x": 3, "y": 5, "shape": "rect", "w": 1, "h": 1, "label": "← location →", "class": "text"},
+  {"id": "time", "x": -1.6, "y": 2, "shape": "rect", "w": 1, "h": 1, "label": "← time of day →", "class": "text-rotated"},
+  {"id": "a1", "x": 1, "y": 4, "label": "A"},
+  {"id": "a2", "x": 1, "y": 2},
+  {"id": "a3", "x": 1, "y": 0},
+  {"id": "b1", "x": 5, "y": 4, "label": "B"},
+  {"id": "b2", "x": 5, "y": 2},
+  {"id": "b3", "x": 5, "y": 0}
+],
+"arcs": [
+  {"from": "a1", "to": "b2", "label": "trip", "pos": 0.25},
+  {"from": "b2", "to": "a3", "label": "trip", "pos": 0.25, "swap": true},
+  {"from": "b1", "to": "a2", "label": "trip", "pos": 0.25, "swap": true},
+  {"from": "a2", "to": "b3", "label": "trip", "pos": 0.75},
+  {"from": "a1", "to": "a2"},
+  {"from": "a2", "to": "a3"},
+  {"from": "b1", "to": "b2"},
+  {"from": "b2", "to": "b3"},
+  {"from": "a3", "to": "a1", "label": "overnight", "bend": 60, "class": "accent", "fragment": 1},
+  {"from": "b3", "to": "b1", "label": "overnight", "bend": -60, "swap": true, "class": "accent", "fragment": 1}
+]
+}
+-->
+</div>
+
+If the same schedule is operated every day, the vehicles at each location at the end of the day are the vehicles at that location at the start of the next day. <!-- .element class="fragment" data-fragment-index="1" -->
+
+---
+
+### Overnight arcs
+
+Connecting the last node of each location with the first node of the same location turns the time-space network into a **circulation**.
+
+- The total flow on the overnight arcs is the **number of vehicles** required.
+- A fixed cost per vehicle can be put on the overnight arcs.
+- Trip arcs can have negative costs (revenue) or lower bounds of $1$ (trips that must be served).
+
+> [!TIP]
+> If a problem has no natural origin or destination for the flow, check whether it can be modelled as a circulation.
+
+===
+
 ## Modelling tricks
 
 ---
