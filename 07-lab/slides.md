@@ -308,7 +308,7 @@ $$\sum_{j\in J} x_{i,j} = 1 \quad \textrm{ for all } i \in J$$
 $$\sum_{i\in J} x_{i,j} = 1 \quad \textrm{ for all } j \in J$$
 
 > [!NOTE]
-> We assume that $j$ includes a dummy job $j^*$ indicating start and end.
+> We assume that $J$ includes a dummy job $j^*$ indicating start and end.
 
 </span>
 
@@ -319,11 +319,12 @@ $$\sum_{i\in J} x_{i,j} = 1 \quad \textrm{ for all } j \in J$$
 <span class="fragment">
 
 $$c_j \geq c_i + p_j - M (1 - x_{i,j}) \quad \textrm{ for all } i \in J, j \in J\setminus \lbrace  j^* \rbrace$$
+$$c_{j^*} = 0$$
 
 where $M$ is a large constant (e.g., sum of all processing times).
 
 > [!NOTE]
-> The completion time of the dummy job $j^*$ is unconstrained.
+> The dummy job $j^*$ marks the start of the schedule, so its completion time is fixed to $0$.
 
 </span>
 
@@ -363,6 +364,7 @@ $$\sum_{j\in J} x_{i,j} = 1 \quad \textrm{ for all } i \in J$$
 $$\sum_{i\in J} x_{i,j} = 1 \quad \textrm{ for all } j \in J$$
 
 $$c_j \geq c_i + p_j - M (1 - x_{i,j}) \quad \textrm{ for all } i \in J, j \in J\setminus \lbrace  j^* \rbrace$$
+$$c_{j^*} = 0$$
 $$t_j \geq c_j - d_j \quad \textrm{ for all } j \in J$$
 $$t_j \geq 0 \quad \textrm{ for all } j \in J$$
 
