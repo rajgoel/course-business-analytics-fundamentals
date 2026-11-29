@@ -328,17 +328,17 @@ Branch & bound exploits the fact that a solution to the IP cannot be better than
 
 - Solve the linear relaxation for the branch.
 - If the linear relaxation has no feasible solution, discard branch and repeat Step 1.
-- If the linear relaxation has an integer solution, store solution and repeat Step 1.
+- If the linear relaxation has an integer solution, store it if it is better than the best integer solution found so far, and repeat Step 1.
 
 ---
 
-### Step 2: Bounding
+### Step 3: Bounding
 
 - If the linear relaxation has a solution that is worse than a previously found integer solution, discard branch and repeat Step 1.
 
 ---
 
-### Step 3: Branching
+### Step 4: Branching
 
 - If the linear relaxation has a solution $x$ for which an integer variable $x_i$ has a fractional value $z$, create two branches:
 	- **Branch 1:** $x_i \leq \lfloor z \rfloor$
