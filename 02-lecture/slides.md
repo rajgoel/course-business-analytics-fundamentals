@@ -717,7 +717,7 @@ How can this problem be transformed into standard form? <!-- .element: class="fr
 
 ---
 
-maximise $f(x_1,x_2) = 3x_1 + 5x_2$
+minimise $-f(x_1,x_2) = -3x_1 - 5x_2$
 
 subject to
 
@@ -729,6 +729,9 @@ $$x_2 \geq 0$$
 $$s_1 \geq 0$$
 $$s_2 \geq 0$$
 $$s_3 \geq 0$$
+
+> [!NOTE]
+> Maximising $f(x_1,x_2)$ is equivalent to minimising $-f(x_1,x_2)$.
 
 ---
 
