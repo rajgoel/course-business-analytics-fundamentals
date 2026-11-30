@@ -277,7 +277,7 @@ x_{i,j} =
 \end{cases}
 $$
 
-$c_j$ and $t_j$ are auxiliary variables representing the completion time and tardiness of job $j$.
+$c_j\geq 0$ and $t_j\geq 0$ are auxiliary variables representing the completion time and tardiness of job $j$.
 
 </span>
 
@@ -365,6 +365,8 @@ $$\sum_{i\in J} x_{i,j} = 1 \quad \textrm{ for all } j \in J$$
 $$c_j \geq c_i + p_j - M (1 - x_{i,j}) \quad \textrm{ for all } i \in J, j \in J\setminus \lbrace  j^* \rbrace$$
 $$t_j \geq c_j - d_j \quad \textrm{ for all } j \in J$$
 $$t_j \geq 0 \quad \textrm{ for all } j \in J$$
+
+$$c_j \geq 0 \quad \textrm{ for all } j \in J$$
 
 $$x_{i,j} \in \lbrace 0,1 \rbrace  \quad \textrm{ for all } i \in J, j \in J$$
 
