@@ -553,7 +553,7 @@ $$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 ### Special case: the minimum-cost circulation problem
 
-If $b_i=0$ for all $i\in N$, the minimum cost network flow problem reduces to a minimum-cost circulation problem.
+If $b_i=0$ for all $i\in N$, the minimum cost network flow problem reduces to a *minimum-cost circulation problem*.
 
 minimise $\displaystyle\sum_{(i,j)\in A} c_{i,j} x_{i,j}$
 
