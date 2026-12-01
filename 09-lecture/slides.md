@@ -294,7 +294,7 @@ Numbers next to the nodes indicate supply/demand values. All arcs have a lower b
 -->
 </div>
 
-Assume the total flow through node D is restricted due to capacity constraints.
+Assume the total flow through node D is restricted to be at most $q_D$ (throughput capacity).
 
 ---
 
@@ -362,7 +362,7 @@ We can formulate a standard minimum cost network flow problem by
 -->
 </div>
 
-Node E is the duplicate $D'$ of node D, so the capacity constraint is now on the arc $(D,E)$ and not on the node.
+Now the capacity constraint is on the arc and not on the node.
 
 ===
 
