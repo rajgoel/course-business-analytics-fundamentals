@@ -84,8 +84,10 @@
     return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
   }
 
-  function geometry(spec, frame) {
+  // extra = { l, t, r, b }: additional space (px) around the node frame, e.g. for bent arcs
+  function geometry(spec, frame, extra) {
     const unit = spec.unit ?? 90, R = spec.radius ?? 16, pad = spec.pad ?? 30;
+    const x = extra || { l: 0, t: 0, r: 0, b: 0 };
     const nodes = {};
     spec.nodes.forEach(n => {
       const shape = n.shape || 'circle', r = n.r ?? R;
@@ -93,16 +95,38 @@
         shape, r,
         w: shape === 'rect' ? (n.w ?? 2 * r) : 2 * r,
         h: shape === 'rect' ? (n.h ?? 2 * r) : 2 * r,
-        px: (n.x - frame.minX) * unit + pad,
-        py: (frame.maxY - n.y) * unit + pad,   // y up
+        px: (n.x - frame.minX) * unit + pad + x.l,
+        py: (frame.maxY - n.y) * unit + pad + x.t,   // y up
       };
     });
     return {
       nodes,
-      W: (frame.maxX - frame.minX) * unit + 2 * pad,
-      H: (frame.maxY - frame.minY) * unit + 2 * pad,
+      W: (frame.maxX - frame.minX) * unit + 2 * pad + x.l + x.r,
+      H: (frame.maxY - frame.minY) * unit + 2 * pad + x.t + x.b,
     };
   }
+
+  // How far arcs (plus a margin) reach beyond the canvas of geom, per side.
+  function overflow(spec, geom) {
+    const m = spec.pad ?? 30;
+    const o = { l: 0, t: 0, r: 0, b: 0 };
+    (spec.arcs || []).forEach(a => {
+      if (!a.bend) return;
+      const p = arcShape(geom.nodes[a.from], geom.nodes[a.to], a.bend, a.looseness ?? 1).p;
+      for (let i = 0; i <= 20; i++) {
+        const [qx, qy] = bez(p, i / 20);
+        o.l = Math.max(o.l, m - qx);
+        o.t = Math.max(o.t, m - qy);
+        o.r = Math.max(o.r, qx + m - geom.W);
+        o.b = Math.max(o.b, qy + m - geom.H);
+      }
+    });
+    return o;
+  }
+
+  const maxExtra = list => list.reduce((acc, o) => ({
+    l: Math.max(acc.l, o.l), t: Math.max(acc.t, o.t),
+    r: Math.max(acc.r, o.r), b: Math.max(acc.b, o.b) }), { l: 0, t: 0, r: 0, b: 0 });
 
   function arcShape(s, t, bend, looseness) {
     const base = Math.atan2(t.py - s.py, t.px - s.px);
@@ -227,7 +251,9 @@
   function relayoutGroup(name) {
     const list = groups[name];
     const frame = frameOf(list.map(i => i.spec));
-    list.forEach(i => { i.geom = geometry(i.spec, frame); place(i, i.geom); });
+    // same extra space for all members => same canvas size => no scaling on auto-animate
+    const extra = maxExtra(list.map(i => overflow(i.spec, geometry(i.spec, frame))));
+    list.forEach(i => { i.geom = geometry(i.spec, frame, extra); place(i, i.geom); });
   }
 
   function draw(container, spec) {
@@ -240,7 +266,8 @@
       (groups[spec.group] = groups[spec.group] || []).push(inst);
       relayoutGroup(spec.group);
     } else {
-      inst.geom = geometry(spec, frameOf([spec]));
+      const frame = frameOf([spec]);
+      inst.geom = geometry(spec, frame, overflow(spec, geometry(spec, frame)));
       place(inst, inst.geom);
     }
     return container;

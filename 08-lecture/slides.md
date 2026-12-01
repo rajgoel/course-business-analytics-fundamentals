@@ -566,7 +566,47 @@ $$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 ---
 
-### Integrality
+### Example: Maximum flow problem
+
+<div class="netflow">
+<!--
+{
+"unit": 130,
+"radius": 30,
+"labelOffset": -30,
+"nodes": [
+  {"id": "1", "x": 0, "y": 1.5, "label": "1"},
+  {"id": "2", "x": 2, "y": 3, "label": "2"},
+  {"id": "3", "x": 2, "y": 0, "label": "3"},
+  {"id": "4", "x": 4, "y": 3, "label": "4"},
+  {"id": "5", "x": 4, "y": 0, "label": "5"},
+  {"id": "6", "x": 6, "y": 1.5, "label": "6"}
+],
+"arcs": [
+  {"from": "1", "to": "2", "label": "$0,[0,4]$"},
+  {"from": "1", "to": "3", "label": "$0,[0,3]$", "swap": true},
+  {"from": "2", "to": "3", "label": "$0,[0,3]$", "bend": -15, "swap": true},
+  {"from": "3", "to": "2", "label": "$0,[0,2]$", "bend": -15, "swap": true},
+  {"from": "2", "to": "4", "label": "$0,[0,2]$"},
+  {"from": "2", "to": "5", "label": "$0,[0,1]$", "pos": 0.25},
+  {"from": "3", "to": "5", "label": "$0,[0,3]$", "swap": true},
+  {"from": "4", "to": "5", "label": "$0,[0,1]$", "bend": -15, "swap": true},
+  {"from": "5", "to": "4", "label": "$0,[0,2]$", "bend": -15, "swap": true},
+  {"from": "4", "to": "6", "label": "$0,[0,3]$"},
+  {"from": "5", "to": "6", "label": "$0,[0,7]$", "swap": true},
+  {"from": "6", "to": "1", "label": "$-1,[0,\\infty]$", "bend": 90, "swap": true}
+]
+}
+-->
+</div>
+
+<small>
+Numbers next to the arcs indicate costs, lower bound, and upper bound.
+</small>
+
+===
+
+## Integrality
 
 The minimum-cost network flow problem has the property, that if all parameters are integers, then the optimal solution will also be integer.
 
