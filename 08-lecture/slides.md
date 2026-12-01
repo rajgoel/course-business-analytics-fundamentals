@@ -568,7 +568,7 @@ $$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 ### Example: Maximum flow problem
 
-The maximimum flow problem can be modelled as minimum-cost circulation problem.
+The maximum flow problem can be modelled as minimum-cost circulation problem.
 
 <div class="netflow">
 <!--
