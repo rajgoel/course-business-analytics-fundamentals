@@ -551,6 +551,21 @@ $$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 ---
 
+### Special case: the minimum-cost circulation problem
+
+If $b_i=0$ for all $i\in N$ the minimum cost network flow problem reduces to a minimum-cost circulation problem.
+
+minimise $\displaystyle\sum_{(i,j)\in A} c_{i,j} x_{i,j}$
+
+subject to
+
+$$\sum_{j \in N : (j,i)\in A} x_{j,i} = \sum_{j \in N : (i,j)\in A} x_{i,j} \textrm{ for all } i\in N$$
+
+$$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
+
+
+---
+
 ### Integrality
 
 The minimum-cost network flow problem has the property, that if all parameters are integers, then the optimal solution will also be integer.
