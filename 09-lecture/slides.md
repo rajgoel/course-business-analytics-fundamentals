@@ -1276,6 +1276,7 @@ We can split the demand nodes to consider backlogging of at most one day.
 {
 "unit": 90,
 "radius": 17,
+"labelOffset": 0,
 "nodes": [
   {"id": "space", "x": 5, "y": -1, "shape": "rect", "w": 1, "h": 1, "label": "← space →", "class": "text"},
   {"id": "time", "x": 0.6, "y": 2, "shape": "rect", "w": 1, "h": 1, "label": "← time →", "class": "text-rotated"},
