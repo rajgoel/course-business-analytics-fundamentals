@@ -300,7 +300,7 @@ Assume the total flow through node D is restricted to be at most $q_D$ (throughp
 
 ### Linear program with capacity constraints
 
-minimise $$\displaystyle\sum_{(i,j)\in A} c_{i,j} x_{i,j}$$
+minimise $\displaystyle\sum_{(i,j)\in A} c_{i,j} x_{i,j}$
 
 subject to
 
@@ -311,7 +311,7 @@ $$\class{highlight}{\displaystyle\sum_{j \in N : (j,i)\in A} x_{j,i} \leq q_i \t
 $$0 \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 > [!CAUTION]
-> This problem is not a standard minimum cost network flow problem.
+> This is not the minimum cost network flow problem formulation.
 
 ---
 
@@ -1276,7 +1276,7 @@ We can split the demand nodes to consider backlogging of at most one day.
 {
 "unit": 90,
 "radius": 17,
-"labelOffset": 0,
+"labelOffset": -20,
 "nodes": [
   {"id": "space", "x": 5, "y": -1, "shape": "rect", "w": 1, "h": 1, "label": "← space →", "class": "text"},
   {"id": "time", "x": 0.6, "y": 2, "shape": "rect", "w": 1, "h": 1, "label": "← time →", "class": "text-rotated"},
@@ -1340,10 +1340,10 @@ We can split the demand nodes to consider backlogging of at most one day.
   {"from": "n43", "to": "n53"},
   {"from": "n44", "to": "n54"},
   {"from": "n45", "to": "n55"},
-  {"from": "n42", "to": "n51", "label": "$p,[0,\\infty]$", "swap": true},
-  {"from": "n43", "to": "n52", "label": "$p,[0,\\infty]$", "swap": true},
-  {"from": "n44", "to": "n53", "label": "$p,[0,\\infty]$", "swap": true},
-  {"from": "n45", "to": "n54", "label": "$p,[0,\\infty]$", "swap": true}
+  {"from": "n42", "to": "n51", "label": "$p,[0,\\infty]$", "pos": 0.5, "swap": true},
+  {"from": "n43", "to": "n52", "label": "$p,[0,\\infty]$", "pos": 0.5, "swap": true},
+  {"from": "n44", "to": "n53", "label": "$p,[0,\\infty]$", "pos": 0.5, "swap": true},
+  {"from": "n45", "to": "n54", "label": "$p,[0,\\infty]$", "pos": 0.5, "swap": true}
 ]
 }
 -->
