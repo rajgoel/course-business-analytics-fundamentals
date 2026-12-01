@@ -496,7 +496,7 @@ $$0\leq x_{i,j} \textrm{ for all } (i,j)\in  N' \times N''$$
 
 ===
 
-## Min-cost network flow problem
+## Minimum-cost network flow problem
 
 Given a network $(N,A)$ where each node $i\in N$ has a given supply $b_i$ (or demand $-b_i$), the *minimum-cost network flow problem* is the problem of matching supply and demand with the smallest cost without violating the given lower and upper bounds $l_{i,j}$ and $u_{i,j}$ on the flow along the arc $(i,j)\in A$, where the cost of shipping one unit along the arc is $c_{i,j}$.
 
@@ -547,13 +547,13 @@ $$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 
 > [!IMPORTANT]
-> The minimum cost network flow problem can only be solved if supply and demand are balanced, i.e., if $\displaystyle\sum_{i\in N} b_i = 0$.
+> The minimum-cost network flow problem can only be solved if supply and demand are balanced, i.e., if $\displaystyle\sum_{i\in N} b_i = 0$.
 
 ---
 
-### Special case: the minimum-cost circulation problem
+### Special case: The minimum-cost circulation problem
 
-If $b_i=0$ for all $i\in N$, the minimum cost network flow problem reduces to a *minimum-cost circulation problem*.
+If $b_i=0$ for all $i\in N$, the minimum-cost network flow problem reduces to a *minimum-cost circulation problem*.
 
 minimise $\displaystyle\sum_{(i,j)\in A} c_{i,j} x_{i,j}$
 
@@ -567,6 +567,8 @@ $$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 ---
 
 ### Example: Maximum flow problem
+
+The maximimum flow problem can be modelled as minimum-cost circulation problem.
 
 <div class="netflow">
 <!--
@@ -709,7 +711,7 @@ This is what we model.
 
 ---
 
-## Example: a network flow model with explicit parameters
+## Example: A network flow model with explicit parameters
 
 <div class="netflow">
 <!--

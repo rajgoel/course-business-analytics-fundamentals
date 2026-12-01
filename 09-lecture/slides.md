@@ -2,7 +2,7 @@
 
 ---
 
-## Minimum cost network flow problem
+## Minimum-cost network flow problem
 
 minimise $\displaystyle\sum_{(i,j)\in A} c_{i,j} x_{i,j}$
 
@@ -13,11 +13,11 @@ $$b_i + \sum_{j \in N : (j,i)\in A} x_{j,i} = \sum_{j \in N : (i,j)\in A} x_{i,j
 $$l_{i,j} \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 > [!IMPORTANT]
-> The minimum cost network flow problem can only be solved if supply and demand are balanced, i.e., if $\displaystyle\sum_{i\in N} b_i = 0$.
+> The minimum-cost network flow problem can only be solved if supply and demand are balanced, i.e., if $\displaystyle\sum_{i\in N} b_i = 0$.
 
 ---
 
-## Example: a network flow model with explicit parameters
+## Example: A network flow model with explicit parameters
 
 <div class="netflow">
 <!--
@@ -69,7 +69,7 @@ Numbers next to the nodes indicate supply/demand values, numbers next to the arc
 > | 2 | C | 20
 <!-- .element:  style="font-size:70%" -->
 
-Model this problem as a minimum cost network flow problem.
+Model this problem as a minimum-cost network flow problem.
 
 ---
 
@@ -209,7 +209,7 @@ Can we reformulate this model so that total supply is balanced?
 > Alternatively the company can ship units at a cost of 5 from either factory to a distribution centre from which they will be sent to the warehouses at no extra costs.
 <!-- .element:  style="font-size:70%" -->
 
-Model this problem as a minimum cost network flow problem.
+Model this problem as a minimum-cost network flow problem.
 
 ---
 
@@ -256,7 +256,7 @@ Numbers next to the nodes indicate supply/demand values. All arcs have a lower b
 
 ---
 
-### Example: Minimum cost network flow problem with capacity constraints
+### Example: Minimum-cost network flow problem with capacity constraints
 
 
 <div class="netflow">
@@ -311,11 +311,11 @@ $$\class{highlight}{\displaystyle\sum_{j \in N : (j,i)\in A} x_{j,i} \leq q_i \t
 $$0 \leq x_{i,j} \leq u_{i,j} \textrm{ for all } (i,j)\in A$$
 
 > [!CAUTION]
-> This is not the minimum cost network flow problem formulation.
+> This is not the minimum-cost network flow problem formulation.
 
 ---
 
-We can formulate a standard minimum cost network flow problem by
+We can formulate a standard minimum-cost network flow problem by
 
 - introducing a duplicate node $i'$ for every node $i$ with capacity constraints,
 - introducing an arc $(i,i')$ with $u_{i,i'} = q_i$, and
@@ -323,7 +323,7 @@ We can formulate a standard minimum cost network flow problem by
 
 ---
 
-### Example: Minimum cost network flow problem after node splitting
+### Example: Minimum-cost network flow problem after node splitting
 
 <div class="netflow">
 <!--
@@ -397,7 +397,7 @@ In transportation networks we usually have to consider the time required to trav
 -->
 </div>
 
-To model a network optimisation problem with traversal times as a minimum cost network flow problem, we have to find a way to consider the time required to move from one location to another.
+To model a network optimisation problem with traversal times as a minimum-cost network flow problem, we have to find a way to consider the time required to move from one location to another.
 
 
 ---
@@ -1120,7 +1120,7 @@ Suppose we can fulfil the demand of any period at a later point in time and have
 
 ---
 
-### Minimum cost network flow problem with backlogging
+### Minimum-cost network flow problem with backlogging
 
 We can use arcs traveling backwards in time to consider backlogging.
 
@@ -1267,7 +1267,7 @@ Suppose we want to restrict backlogging to at most one day.
 
 ---
 
-### Minimum cost network flow problem with restricted backlogging
+### Minimum-cost network flow problem with restricted backlogging
 
 We can split the demand nodes to consider backlogging of at most one day.
 
